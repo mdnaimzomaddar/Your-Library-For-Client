@@ -15,11 +15,11 @@ export const client =
   new MongoClient(uri, {
     serverSelectionTimeoutMS: 10000,
     connectTimeoutMS: 10000,
-    maxPoolSize: 5,
+    maxPoolSize: 10,
   });
 
 if (process.env.NODE_ENV !== "production") {
   globalForMongo.mongoClient = client;
 }
-
-export const db = client.db("yourlibrary");
+const clientPromis = client.connect()
+export const db = (await clientPromis).db("yourlibrary");
